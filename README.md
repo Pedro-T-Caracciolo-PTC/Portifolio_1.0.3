@@ -1,4 +1,4 @@
-# Portifolio_1.0.2.5
+# Portifolio_1.0.3
 
 v 1.0.0
 Meu primeiro portfólio (2º semestre 2026). Site, css, tudo feito no Vs code.
@@ -30,3 +30,13 @@ Obrigado.
 Hey,i've been in kinda rush,but i updated the portifolio with better header and better buttons!
 Thanks.
 ------------------------
+v 1.0.2.5
+Oi, concertei alguns bugs, como os links das redes sociais meio bugados
+
+Hi, i fixed a few bugs, such as the social media links
+
+-------------------------
+v.1.0.3
+Olá! Adicionei um site novo, vá e veja!
+
+Hey! i added a new site, go and check out!

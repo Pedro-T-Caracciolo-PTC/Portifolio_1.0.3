@@ -1,151 +1,156 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MrPorTfolio</title>
+    <meta name="description" content="Portfólio de Pedro T. Caracciolo — desenvolvimento web, design de sites e edição de vídeo.">
+    <meta name="theme-color" content="#07142b">
+    <title>Pedro T. Caracciolo | Portfólio</title>
     <link rel="stylesheet" href="Portifolio.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 <body>
-    <header>
+    <header class="site-header">
         <div class="ptc">
-        <h1>Pedro T.Caracciolo (PTC)</h1> 
-         <p>Site Designer,Video Editor,Programer</p>
+            <h1>Pedro T. Caracciolo (PTC)</h1>
+            <p>Designer de sites · Editor de vídeo · Programador</p>
         </div>
-
-        <div class="midia">
-            <a class="site" href="https://www.linkedin.com/in/pedro-caracciolo-941784406/" target="_blank">
-                <img src="Logos/linkedin-icon.png" alt="" class="headIcon">
-                <h2>LinkedIn</h2>
+        <nav class="midia" aria-label="Redes sociais">
+            <a class="site" href="https://www.linkedin.com/in/pedro-caracciolo-941784406/" target="_blank" rel="noopener noreferrer">
+                <img src="Logos/linkedin-icon.png" alt="" class="headIcon"><span>LinkedIn</span>
             </a>
-
-            <a class="site" href="https://github.com/Pedro-T-Caracciolo-PTC" target="_blank">
-                <img src="Logos/github-logo.png" alt="" class="headIcon">
-                <h2>GitHub</h2>
+            <a class="site" href="https://github.com/Pedro-T-Caracciolo-PTC" target="_blank" rel="noopener noreferrer">
+                <img src="Logos/github-logo.png" alt="" class="headIcon"><span>GitHub</span>
             </a>
-
-            <a class="site" href="https://www.youtube.com/@PTCmps" target="_blank">
-                <img src="Logos/youtube-logo.png" alt="" class="headIcon">
-                <h2>YouTube</h2>
+            <a class="site" href="https://www.youtube.com/@PTCmps" target="_blank" rel="noopener noreferrer">
+                <img src="Logos/youtube-logo.png" alt="" class="headIcon"><span>YouTube</span>
             </a>
-        </div>
-        
+        </nav>
     </header>
 
-    <section class="bloco1">
-            <img src="fotos/ptc3.jpg" alt="" class="ptc3">
+    <main>
+        <section class="bloco1" aria-labelledby="intro-title">
+            <img src="fotos/ptc3.jpg" alt="Pedro T. Caracciolo" class="ptc3">
             <div class="bio">
-            <p>Olá! Eu sou Pedro T. Caracciolo,também conhecido como <b>PTC.</b> 
-            Tenho 18 anos e sou estudante de <b>Ciências da computação</b> no <b>Senac</b>.
-            Estou no segundo semestre.<br><br>
-            
-            Tenho como principais atributos o <b>design de sites HTML</b> e 
-            <b>edição de vídeos</b><br><br>
-
-            Atualmente,estou buscando melhorar minhas qualidades na programação,principalmente
-           <b>Python,Javascript e C++.</b> <br><br>
-        
-            Busco divulgar meu portifólio para o maior número de
-            empresas para que eu possa preparar meu caminho rumo
-            ao mercado de trabalho</p>
-
+                <p class="eyebrow">Olá, eu sou</p>
+                <h2 id="intro-title">Pedro T. Caracciolo</h2>
+                <p>Também conhecido como <strong>PTC</strong>, sou estudante de <strong>Ciências da Computação no Senac</strong>, atualmente no segundo semestre.</p>
+                <p>Tenho interesse em design e desenvolvimento de sites em HTML, além de edição de vídeos. Estou aprimorando minhas habilidades em <strong>Python, JavaScript e C++</strong>.</p>
+                <p>Quero compartilhar meu trabalho com empresas e construir meu caminho no mercado de tecnologia.</p>
             </div>
+        </section>
 
-    </section>
-
-     <section class="bloco2">
-
+        <section class="bloco2" aria-labelledby="projects-title">
             <div class="bloco2head">
-            <h2>PROJETOS</h2>
+                <p class="eyebrow">Trabalhos selecionados</p>
+                <h2 id="projects-title">Projetos</h2>
             </div>
-
-            <article>
-
-            <div class="caixa">
-                <img src="Peludos.png" alt="">
-                <h2>PeludosPetshop</h2>
-                <p class="des">Site institucional da PeludosPetshop,utilizando VScode e vercel/v0</p>
-
-                    <a class="linkButton" href="https://www.peludospetshop.com.br/" target="_blank">
-                    <div class="button"><h2>Visitar</h2></div>
-                    </a>
-                
-            </div>
-
-            <div class="caixa">
-                <img src="Museum.png" alt="">
-                <h2>PTCMuseu</h2>
-                <p class="des">Site feito para uma amostra de arte interativa no Senac,utilizando VScode e P5JS</p>
-
-                    <a class="linkButton" href="https://museuptc.vercel.app/ " target="_blank">
-                    <div class="button"><h2>Visitar</h2></div>
-                    </a>
-            </div>
-
-            <div class="caixa">
-                <img src="Viagens.png" alt="">
-                <h2>Viagens</h2>
-                <p class="des">Site teste de viagens feito na faculdade,utilizando VScode(css,javascript)</p>
-
-                    <a class="linkButton" href="https://sitefaculdade-murex.vercel.app/" target="_blank">
-                    <div class="button"><h2>Visitar</h2></div>
-                    </a>
+            <div class="project-carousel" aria-label="Carrossel de projetos">
+                <div class="project-track">
+                    <article class="caixa">
+                        <img src="Peludos.png" alt="Prévia do site Peludos Petshop" class="project-image">
+                        <details class="project-details">
+                            <summary><span class="sr-only">Ver detalhes de Peludos Petshop</span></summary>
+                            <div class="project-info"><h3>Peludos Petshop</h3><p>Site institucional criado com VS Code e publicado com Vercel/v0.</p><a class="linkButton" href="https://www.peludospetshop.com.br/" target="_blank" rel="noopener noreferrer">Visitar <span aria-hidden="true">↗</span></a></div>
+                        </details>
+                    </article>
+                    <article class="caixa">
+                        <img src="Museum.png" alt="Prévia do projeto interativo PTC Museu" class="project-image">
+                        <details class="project-details">
+                            <summary><span class="sr-only">Ver detalhes de PTC Museu</span></summary>
+                            <div class="project-info"><h3>PTC Museu</h3><p>Experiência de arte interativa feita para uma mostra no Senac, com p5.js.</p><a class="linkButton" href="https://museuptc.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar <span aria-hidden="true">↗</span></a></div>
+                        </details>
+                    </article>
+                    <article class="caixa">
+                        <img src="Viagens.png" alt="Prévia do site de viagens" class="project-image">
+                        <details class="project-details">
+                            <summary><span class="sr-only">Ver detalhes de Viagens</span></summary>
+                            <div class="project-info"><h3>Viagens</h3><p>Projeto acadêmico de um site de viagens, com CSS e JavaScript.</p><a class="linkButton" href="https://sitefaculdade-murex.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar <span aria-hidden="true">↗</span></a></div>
+                        </details>
+                    </article>
+                    <article class="caixa">
+                        <img src="Video.png" alt="Prévia de um vídeo editado no CapCut" class="project-image">
+                        <details class="project-details">
+                            <summary><span class="sr-only">Ver detalhes de Vídeo</span></summary>
+                            <div class="project-info"><h3>Vídeo</h3><p>Edição de vídeo baseada em ritmo e timing, feita no CapCut.</p><a class="linkButton" href="videocapcut.mp4" target="_blank" rel="noopener noreferrer">Visitar <span aria-hidden="true">↗</span></a></div>
+                        </details>
+                    </article>
+                    <article class="caixa">
+                        <img src="TorinoSite.png" alt="Prévia do site de fãs do Torino" class="project-image">
+                        <details class="project-details">
+                            <summary><span class="sr-only">Ver detalhes de FanTorino</span></summary>
+                            <div class="project-info"><h3>FanTorino</h3><p>Site de fãs com recursos como slides e fundo animado.</p><a class="linkButton" href="https://torinofansitealpha.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar <span aria-hidden="true">↗</span></a></div>
+                        </details>
+                    </article>
                 </div>
-
-            <div class="caixa">
-                <img src="Video.png" alt="">
-                <h2>Video</h2>
-                <p class="des">Video baseado em timing utilizando CapCut</p>
-
-                    <a class="linkButton" href="videocapcut.mp4" target="_blank">
-                    <div class="button"><h2>Visitar</h2></div>
-                    </a>
             </div>
-            
-             <div class="caixa">
-                <img src="TorinoSite.png" alt="">
-                <h2>FanTorino</h2>
-                <p class="des">Site simples,mas com funcionalidades interessantes,como "slides" e background animado</p>
-
-                    <a class="linkButton" href="https://torinofansitealpha.vercel.app/" target="_blank">
-                    <div class="button"><h2>Visitar</h2></div>
-                    </a>
+            <div class="carousel-controls" aria-label="Controles do carrossel">
+                <button class="carousel-button" type="button" data-direction="prev" aria-label="Projeto anterior"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+                <p class="carousel-hint">Explore os projetos</p>
+                <button class="carousel-button" type="button" data-direction="next" aria-label="Próximo projeto"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
             </div>
+        </section>
 
-            </article>
-
-    </section>
-    
-    <section class="bloco3">
-        <h1>Ferramentas utilizadas <i class="bi bi-wrench"></i></h1>
-
-        <div class="ferramentas">
-        <div class="icon">
-            <img src="Logos/vscode-logo.webp" alt="">
-            <h2>Vs Code</h2>
-        </div>
-
-        <div class="icon">
-            <img src="Logos/vercel-icon.svg" alt="">
-            <h2>Vercel/v0</h2>
-        </div>
-
-        <div class="icon">
-            <img src="Logos/p5js-logo.png" alt="">
-            <h2>p5js</h2>
-        </div>
-
-        <div class="icon">
-            <img src="Logos/capcut-logo.png" alt="">
-            <h2>CapCut</h2>
+        <section class="bloco3" aria-labelledby="tools-title">
+            <p class="eyebrow">Meu processo</p>
+            <h2 id="tools-title">Ferramentas utilizadas <i class="bi bi-wrench" aria-hidden="true"></i></h2>
+            <div class="ferramentas">
+                <div class="icon"><img src="Logos/vscode-logo.webp" alt=""><h3>VS Code</h3></div>
+                <div class="icon"><img src="Logos/vercel-icon.svg" alt=""><h3>Vercel / v0</h3></div>
+                <div class="icon"><img src="Logos/p5js-logo.png" alt=""><h3>p5.js</h3></div>
+                <div class="icon"><img src="Logos/capcut-logo.png" alt=""><h3>CapCut</h3></div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer>
-        <h1>Contato:</h1>
-        <div class="contato">Gmail: pedrocaracciolo17@gmail.com<br>Telefone: 98330-8517</div>
+        <p class="eyebrow">Vamos conversar</p>
+        <h2>Contato</h2>
+        <div class="contato"><a href="mailto:pedrocaracciolo17@gmail.com">pedrocaracciolo17@gmail.com</a><a href="tel:+55983308517">Telefone: 98330-8517</a></div>
     </footer>
+    <script>
+        const track = document.querySelector('.project-track');
+        const carousel = document.querySelector('.project-carousel');
+        const controls = document.querySelectorAll('.carousel-button');
+        let autoplayTimer;
+        let resumeTimer;
+
+        function moveCarousel(direction) {
+            const firstCard = track.querySelector('.caixa');
+            if (!firstCard) return;
+            const distance = firstCard.getBoundingClientRect().width + 24;
+            if (direction === 'next') {
+                if (track.scrollLeft + carousel.clientWidth >= track.scrollWidth - 8) {
+                    track.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    track.scrollBy({ left: distance, behavior: 'smooth' });
+                }
+            } else if (track.scrollLeft <= 8) {
+                track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+            } else {
+                track.scrollBy({ left: -distance, behavior: 'smooth' });
+            }
+        }
+
+        function startAutoplay() {
+            clearInterval(autoplayTimer);
+            autoplayTimer = setInterval(() => moveCarousel('next'), 5200);
+        }
+
+        controls.forEach((button) => {
+            button.addEventListener('click', () => {
+                clearInterval(autoplayTimer);
+                clearTimeout(resumeTimer);
+                moveCarousel(button.dataset.direction);
+                resumeTimer = setTimeout(startAutoplay, 5000);
+            });
+        });
+
+        carousel.addEventListener('mouseenter', () => clearInterval(autoplayTimer));
+        carousel.addEventListener('mouseleave', startAutoplay);
+        carousel.addEventListener('focusin', () => clearInterval(autoplayTimer));
+        carousel.addEventListener('focusout', startAutoplay);
+        startAutoplay();
+    </script>
 </body>
 </html>

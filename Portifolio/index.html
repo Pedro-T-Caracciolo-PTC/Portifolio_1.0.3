@@ -114,19 +114,27 @@
         const controls = document.querySelectorAll('.carousel-button');
         let autoplayTimer;
         let resumeTimer;
+        let resumeAt = 0;
+        let pointerInsideCarousel = false;
+        let focusInsideCarousel = false;
 
         function moveCarousel(direction) {
             const firstCard = track.querySelector('.caixa');
             if (!firstCard) return;
-            const distance = firstCard.getBoundingClientRect().width + 24;
+
+            const styles = getComputedStyle(track);
+            const gap = parseFloat(styles.columnGap) || parseFloat(styles.gap) || 0;
+            const distance = firstCard.getBoundingClientRect().width + gap;
+            const maxScroll = track.scrollWidth - track.clientWidth;
+
             if (direction === 'next') {
-                if (track.scrollLeft + carousel.clientWidth >= track.scrollWidth - 8) {
+                if (track.scrollLeft >= maxScroll - 8) {
                     track.scrollTo({ left: 0, behavior: 'smooth' });
                 } else {
                     track.scrollBy({ left: distance, behavior: 'smooth' });
                 }
             } else if (track.scrollLeft <= 8) {
-                track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+                track.scrollTo({ left: maxScroll, behavior: 'smooth' });
             } else {
                 track.scrollBy({ left: -distance, behavior: 'smooth' });
             }
@@ -134,22 +142,57 @@
 
         function startAutoplay() {
             clearInterval(autoplayTimer);
-            autoplayTimer = setInterval(() => moveCarousel('next'), 5200);
+            clearTimeout(resumeTimer);
+
+            const remainingPause = resumeAt - Date.now();
+            if (remainingPause > 0) {
+                resumeTimer = setTimeout(startAutoplay, remainingPause);
+                return;
+            }
+            if (pointerInsideCarousel || focusInsideCarousel) return;
+
+            autoplayTimer = setInterval(() => moveCarousel('prev'), 5200);
+        }
+
+        function pauseForInteraction() {
+            clearInterval(autoplayTimer);
+            clearTimeout(resumeTimer);
+            resumeAt = Date.now() + 5000;
+            resumeTimer = setTimeout(startAutoplay, 5000);
         }
 
         controls.forEach((button) => {
             button.addEventListener('click', () => {
-                clearInterval(autoplayTimer);
-                clearTimeout(resumeTimer);
+                pauseForInteraction();
                 moveCarousel(button.dataset.direction);
-                resumeTimer = setTimeout(startAutoplay, 5000);
             });
         });
 
-        carousel.addEventListener('mouseenter', () => clearInterval(autoplayTimer));
-        carousel.addEventListener('mouseleave', startAutoplay);
-        carousel.addEventListener('focusin', () => clearInterval(autoplayTimer));
-        carousel.addEventListener('focusout', startAutoplay);
+        carousel.querySelectorAll('.caixa').forEach((card) => {
+            card.addEventListener('click', pauseForInteraction);
+            card.addEventListener('mouseleave', () => {
+                card.querySelector('.project-details').open = false;
+            });
+        });
+
+        carousel.addEventListener('mouseenter', () => {
+            pointerInsideCarousel = true;
+            clearInterval(autoplayTimer);
+        });
+        carousel.addEventListener('mouseleave', () => {
+            pointerInsideCarousel = false;
+            startAutoplay();
+        });
+        carousel.addEventListener('focusin', () => {
+            focusInsideCarousel = true;
+            clearInterval(autoplayTimer);
+        });
+        carousel.addEventListener('focusout', (event) => {
+            if (!carousel.contains(event.relatedTarget)) {
+                focusInsideCarousel = false;
+                startAutoplay();
+            }
+        });
         startAutoplay();
     </script>
 </body>
